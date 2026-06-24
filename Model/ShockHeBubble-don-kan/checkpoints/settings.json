@@ -1,0 +1,90 @@
+{
+  "setup_config": {
+    "seed": 9989,
+    "diff_seed": false,
+    "per_device_train_batch_size": 128,
+    "per_device_valid_batch_size": 128,
+    "gradient_accumulation_steps": 1,
+    "num_workers": 4,
+    "method": "l-deepokan",
+    "max_epoch": 1000,
+    "lossfun": "MSE",
+    "grad_match_lambda": 0.0,
+    "grad_weight_lambda": 0.0,
+    "grad_weight_eps": 1e-06,
+    "grad_weight_max": 10.0,
+    "load_from": false,
+    "if_continue": false,
+    "regularization": 0.0,
+    "if_display_method_info": true,
+    "mem_log": true,
+    "empty_cache": false,
+    "metrics": ["MSE", "RMSE", "MAE", "MRE", "SSIM"],
+    "fps": true,
+    "val_metrics": true
+  },
+  "data_config": {
+    "org_path": "../ShockHeBubble/dataset.npy",
+    "mesh_path": "../ShockHeBubble/mesh.npy",
+    "lam_path": "./Model/ShockHeBubble-don-kan/data/AE_lam.npy",
+    "data_num": 1000,
+    "data_width": 128,
+    "data_height": 128,
+    "data_mean": [[3.1562321541404423], [-3.1607576731630185]],
+    "data_std": [[1.4552906695596428], [214.72748853422164]],
+    "data_max": [[9.04587], [3002.908447265625]],
+    "data_min": [[0.137931], [-2732.356201171875]],
+    "data_scaler": ["MinMax", "Standard"],
+    "data_type": ["rho", "u", "v"],
+    "data_select": [0],
+    "total_after": 14,
+    "data_after_num": 14,
+    "dt": 0.2,
+    "train_seed": 9989,
+    "test_ratio": 0.1,
+    "valid_ratio_in_train": 0,
+    "t_norm": "Standard",
+    "time_values": [0.0, 0.2, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0]
+  },
+  "optim_config": {
+    "optim": "adamw",
+    "lr": 0.0002,
+    "filter_bias_and_bn": false,
+    "log_step": 1,
+    "opt_eps": null,
+    "opt_betas": null,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "early_stop_epoch": -1
+  },
+  "sched_config": {
+    "sched": "step",
+    "decay_rate": 0.5,
+    "decay_epoch": 200,
+    "lr_k_decay": 1.0,
+    "final_div_factor": 10000.0
+  },
+  "model_config": {
+    "kan_type": "base",
+    "model_type": "DON_multi",
+    "latent_dim": 512,
+    "norm": [true, false],
+    "branch_layers": [512, 512, 512, 512, 512, 512],
+    "branch_actfun": "silu",
+    "branch_type": "gram",
+    "trunk_layers": [128, 128, 128, 128, 128, 128],
+    "trunk_actfun": "silu",
+    "trunk_type": "gram",
+    "tf": true,
+    "mf": false,
+    "p": 32,
+    "kan_config": {
+      "degrees": 3
+    }
+  },
+  "ds_config": {
+    "offload": false,
+    "zero_stage": 0,
+    "gradient_accumulation_steps": 1
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "setup_config": {
+    "seed": 9989,
+    "diff_seed": false,
+    "per_device_train_batch_size": 8,
+    "per_device_valid_batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "num_workers": 4,
+    "method": "l-deepokan",
+    "max_epoch": 500,
+    "lossfun": "MSE",
+    "load_from": false,
+    "if_continue": false,
+    "regularization": 0.0,
+    "if_display_method_info": true,
+    "mem_log": false,
+    "empty_cache": false,
+    "metrics": [
+      "MSE",
+      "RMSE",
+      "MAE",
+      "MRE",
+      "SSIM"
+    ],
+    "fps": true,
+    "val_metrics": true
+  },
+  "data_config": {
+    "org_path": "../ShockBubble-2D/dataset.npy",
+    "mesh_path": "../ShockBubble-2D/mesh.npy",
+    "lam_path": "./Model/ShockBubble-don-kan/data/AE_lam.npy",
+    "data_num": 500,
+    "data_width": 128,
+    "data_height": 128,
+    "data_mean": [
+      [
+        5.592404842376709,
+        251.4740447998047,
+        -0.0027994548436254263,
+        391218.125,
+        462.73699951171875,
+        0.9958868026733398,
+        0.004115921910852194,
+        2.3791933059692383,
+        768.2282104492188,
+        0.9967416524887085,
+        0.0032625438179820776,
+        1322.2373046875,
+        0.9978765249252319
+      ],
+      [
+        0.1453057121280594
+      ]
+    ],
+    "data_std": [
+      [
+        54.16677474975586,
+        320.5904846191406,
+        34.659061431884766,
+        402354.78125,
+        223.43170166015625,
+        0.0593479759991169,
+        0.05934803560376167,
+        1.6424691677093506,
+        296.7946472167969,
+        0.05431168153882027,
+        0.05431164801120758,
+        29485.84375,
+        0.026269247755408287
+      ],
+      [
+        1.698061414724082
+      ]
+    ],
+    "data_max": [
+      [
+        1152.9617919921875,
+        1378.36767578125,
+        879.855224609375,
+        5445262.0,
+        1946.2933349609375,
+        1.0,
+        1.0,
+        66.1154556274414,
+        1377.9508056640625,
+        1.0,
+        0.9999998211860657,
+        1463759.75,
+        1.0
+      ],
+      [
+        8.549137115478516
+      ]
+    ],
+    "data_min": [
+      [
+        0.5261762142181396,
+        -889.0181274414062,
+        -874.7001953125,
+        37.49570846557617,
+        213.08367919921875,
+        9.99999993922529e-09,
+        9.749173024431457e-09,
+        0.00045939392293803394,
+        152.9271697998047,
+        1.6559648940983607e-07,
+        6.867621488854114e-12,
+        0.0,
+        5.973141536941284e-09
+      ],
+      [
+        -8.896920204162598
+      ]
+    ],
+    "data_scaler": [
+      "MinMax",
+      "Standard"
+    ],
+    "data_type": [
+      "rho",
+      "u",
+      "v",
+      "p",
+      "T",
+      "Y1",
+      "Y2",
+      "rho1",
+      "rho2",
+      "z1",
+      "z2",
+      "rhograd",
+      "Sch"
+    ],
+    "data_select": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "total_after": 10,
+    "data_after_num": 10,
+    "dt": 1.0,
+    "train_seed": 9989,
+    "test_ratio": 0.1,
+    "valid_ratio_in_train": 0,
+    "t_norm": "Standard"
+  },
+  "optim_config": {
+    "optim": "adamw",
+    "lr": 0.0002,
+    "filter_bias_and_bn": false,
+    "log_step": 1,
+    "opt_eps": null,
+    "opt_betas": null,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "early_stop_epoch": -1
+  },
+  "sched_config": {
+    "sched": "step",
+    "decay_rate": 0.5,
+    "decay_epoch": 200,
+    "lr_k_decay": 1.0,
+    "final_div_factor": 10000.0
+  },
+  "model_config": {
+    "kan_type": "base",
+    "model_type": "DON_multi",
+    "latent_dim": 256,
+    "norm": [
+      true,
+      false
+    ],
+    "branch_layers": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "branch_actfun": "silu",
+    "branch_type": "gram",
+    "trunk_layers": [
+      128,
+      128,
+      128,
+      128,
+      128,
+      128
+    ],
+    "trunk_actfun": "silu",
+    "trunk_type": "gram",
+    "tf": true,
+    "mf": false,
+    "p": 16,
+    "kan_config": {
+      "degrees": 3
+    }
+  },
+  "ds_config": {
+    "offload": false,
+    "zero_stage": 0,
+    "gradient_accumulation_steps": 1
+  }
+}

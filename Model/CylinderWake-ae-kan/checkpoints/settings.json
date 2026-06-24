@@ -1,0 +1,117 @@
+{
+  "setup_config": {
+    "seed": 9989,
+    "diff_seed": false,
+    "per_device_train_batch_size": 16,
+    "per_device_valid_batch_size": 16,
+    "gradient_accumulation_steps": 1,
+    "num_workers": 4,
+    "method": "l-deepokan",
+    "max_epoch": 10,
+    "lossfun": "MSE",
+    "load_from": false,
+    "if_continue": false,
+    "regularization": 0.0,
+    "if_display_method_info": true,
+    "mem_log": false,
+    "empty_cache": false,
+    "metrics": [
+      "MSE",
+      "RMSE",
+      "MAE",
+      "MRE",
+      "SSIM"
+    ],
+    "fps": true,
+    "val_metrics": true
+  },
+  "data_config": {
+    "org_path": "../CylinderWake-2D/dataset.npy",
+    "mesh_path": "../CylinderWake-2D/mesh.npy",
+    "data_num": 200,
+    "data_width": 128,
+    "data_height": 128,
+    "data_mean": [
+      [
+        -8.78691571415402e-05
+      ]
+    ],
+    "data_std": [
+      [
+        1.07392418384552
+      ]
+    ],
+    "data_max": [
+      [
+        64.88019561767578
+      ]
+    ],
+    "data_min": [
+      [
+        -65.12799072265625
+      ]
+    ],
+    "data_type": [
+      "vorticity_z"
+    ],
+    "data_select": [
+      0
+    ],
+    "data_scaler": [
+      "MinMax"
+    ],
+    "total_after": 10,
+    "data_after_num": 10,
+    "dt": 0.4,
+    "train_seed": 9989,
+    "test_ratio": 0.1,
+    "valid_ratio_in_train": 0,
+    "t_norm": "Standard"
+  },
+  "noise_config": {
+    "noise_scale": 0.1,
+    "sample_ratio": 1,
+    "mask_ratio": 0.0,
+    "samlpes_seed": 9989,
+    "mask_seed": 9989,
+    "noise_seed": 9989
+  },
+  "optim_config": {
+    "optim": "adamw",
+    "lr": 0.0002,
+    "filter_bias_and_bn": false,
+    "log_step": 1,
+    "opt_eps": null,
+    "opt_betas": null,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "early_stop_epoch": -1
+  },
+  "sched_config": {
+    "sched": "onecycle",
+    "decay_rate": 0.1,
+    "decay_epoch": 300,
+    "lr_k_decay": 1.0,
+    "final_div_factor": 10000.0
+  },
+  "model_config": {
+    "kan_type": "gram",
+    "model_type": "AE_fusion",
+    "AE_layers": [
+      1008,
+      144
+    ],
+    "latent_dim": 144,
+    "actfun": "silu",
+    "norm": true,
+    "tanh": true,
+    "kan_config": {
+      "degrees": 3
+    }
+  },
+  "ds_config": {
+    "offload": false,
+    "zero_stage": 0,
+    "gradient_accumulation_steps": 1
+  }
+}

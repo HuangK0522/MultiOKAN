@@ -1,0 +1,91 @@
+{
+  "setup_config": {
+    "seed": 9989,
+    "diff_seed": false,
+    "per_device_train_batch_size": 128,
+    "per_device_valid_batch_size": 128,
+    "gradient_accumulation_steps": 1,
+    "num_workers": 0,
+    "method": "l-deeponet",
+    "max_epoch": 1500,
+    "lossfun": "MSE_SSIM",
+    "grad_match_lambda": 0.0,
+    "grad_weight_lambda": 0.0,
+    "grad_weight_eps": 1e-06,
+    "grad_weight_max": 10.0,
+    "load_from": false,
+    "if_continue": false,
+    "regularization": 0.0,
+    "if_display_method_info": false,
+    "mem_log": true,
+    "empty_cache": false,
+    "metrics": ["MSE", "RMSE", "MAE", "MRE", "SSIM"],
+    "fps": true,
+    "val_metrics": true,
+    "batch_size": 128
+  },
+  "data_config": {
+    "org_path": "../ShockHeBubble/dataset.npy",
+    "mesh_path": "../ShockHeBubble/mesh.npy",
+    "data_num": 1000,
+    "data_width": 128,
+    "data_height": 128,
+    "data_mean": [[3.1562321541404423]],
+    "data_std": [[1.4552906695596428]],
+    "data_max": [[9.04587]],
+    "data_min": [[0.137931]],
+    "data_type": ["rho", "u", "v"],
+    "data_select": [0],
+    "data_scaler": ["MinMax"],
+    "total_after": 14,
+    "data_after_num": 14,
+    "dt": 0.2,
+    "train_seed": 9989,
+    "test_ratio": 0.1,
+    "valid_ratio_in_train": 0,
+    "t_norm": "Standard",
+    "time_values": [0.0, 0.2, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0]
+  },
+  "noise_config": {
+    "noise_scale": 0.1,
+    "sample_ratio": 1,
+    "mask_ratio": 0.0,
+    "samlpes_seed": 9989,
+    "mask_seed": 9989,
+    "noise_seed": 9989
+  },
+  "optim_config": {
+    "optim": "adamw",
+    "lr": 0.0004,
+    "filter_bias_and_bn": false,
+    "log_step": 1,
+    "opt_eps": null,
+    "opt_betas": null,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "early_stop_epoch": -1
+  },
+  "sched_config": {
+    "sched": "onecycle",
+    "decay_rate": 0.1,
+    "decay_epoch": 300,
+    "lr_k_decay": 1.0,
+    "final_div_factor": 10000.0
+  },
+  "model_config": {
+    "model_type": "AE_conv_multi",
+    "AE_channels": [128, 128, 128],
+    "latent_dim": 512,
+    "actfun": "silu",
+    "mid_conv": true,
+    "tanh": false,
+    "norm": "Batch",
+    "kernel_size": 3,
+    "stride": 2
+  },
+  "ds_config": {
+    "offload": false,
+    "zero_stage": 0,
+    "gradient_accumulation_steps": 1
+  }
+}
